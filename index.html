@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💰 MicroCredit Manager | Plataforma de Microcréditos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>💰 MicroCredit Manager</h1>
+          <p class="subtitle">Plataforma de Gestión de Microcréditos</p>
+        </div>
+        <span class="header-badge">v1.0.0</span>
+      </header>
+
+      <!-- Navegación por pestañas -->
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="catalog">🏦 Productos</button>
+        <button class="tab-btn" data-tab="users">👥 Usuarios</button>
+        <button class="tab-btn" data-tab="transactions">🔄 Transacciones</button>
+        <button class="tab-btn" data-tab="stats">📊 Estadísticas</button>
+      </nav>
+
+      <!-- Contenido de las pestañas -->
+      <main>
+
+        <!-- Catálogo de Productos -->
+        <section id="catalog" class="tab-panel active">
+          <div class="panel-header">
+            <h2>🏦 Catálogo de Productos</h2>
+            <div class="actions">
+              <input type="text" id="search-input" placeholder="Buscar por nombre..." />
+              <select id="filter-type">
+                <option value="all">Todos los tipos</option>
+                <option value="Microcredit">🏦 Microcrédito</option>
+                <option value="CreditLine">💳 Línea de Crédito</option>
+                <option value="EmergencyLoan">⚡ Préstamo Urgente</option>
+              </select>
+              <select id="filter-status">
+                <option value="all">Todos</option>
+                <option value="active">Activos</option>
+                <option value="inactive">Inactivos</option>
+              </select>
+              <button id="add-item-btn" class="btn btn-primary">+ Agregar Producto</button>
+            </div>
+          </div>
+          <div id="item-list" class="items-grid"></div>
+          <div id="empty-state" class="empty-state" style="display: none;">
+            <p>📭 No hay productos en el catálogo</p>
+            <p class="hint">Agrega tu primer producto financiero usando el botón superior</p>
+          </div>
+        </section>
+
+        <!-- Usuarios -->
+        <section id="users" class="tab-panel">
+          <div class="panel-header">
+            <h2>👥 Usuarios del Sistema</h2>
+            <div class="actions">
+              <button id="add-user-btn" class="btn btn-primary">+ Agregar Usuario</button>
+            </div>
+          </div>
+          <div id="user-list" class="users-grid"></div>
+        </section>
+
+        <!-- Transacciones -->
+        <section id="transactions" class="tab-panel">
+          <div class="panel-header">
+            <h2>🔄 Historial de Transacciones</h2>
+          </div>
+          <div id="transaction-list" class="transactions-list"></div>
+        </section>
+
+        <!-- Estadísticas -->
+        <section id="stats" class="tab-panel">
+          <div class="panel-header">
+            <h2>📊 Estadísticas del Sistema</h2>
+          </div>
+          <div id="stats-container" class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Total Productos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-active">0</span>
+              <span class="stat-label">Activos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-inactive">0</span>
+              <span class="stat-label">Inactivos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-users">0</span>
+              <span class="stat-label">Usuarios</span>
+            </div>
+          </div>
+          <div id="stats-details" class="stats-details"></div>
+        </section>
+
+      </main>
+
+      <!-- Modal: Agregar Producto Financiero -->
+      <div id="item-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>➕ Agregar Producto Financiero</h3>
+            <button class="close-btn" id="close-modal">&times;</button>
+          </div>
+          <form id="item-form" class="modal-form">
+            <div class="form-group">
+              <label for="item-type">Tipo de Producto *</label>
+              <select id="item-type" required>
+                <option value="">Selecciona un tipo</option>
+                <option value="Microcredit">🏦 Microcrédito</option>
+                <option value="CreditLine">💳 Línea de Crédito</option>
+                <option value="EmergencyLoan">⚡ Préstamo Urgente</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="item-name">Nombre del Producto *</label>
+              <input type="text" id="item-name" placeholder="Ej: Crédito Emprendedor Plus" required />
+            </div>
+            <div class="form-group">
+              <label for="item-location">Sucursal / Zona *</label>
+              <input type="text" id="item-location" placeholder="Ej: Sucursal Norte" required />
+            </div>
+            <div class="form-group">
+              <label for="item-amount">Monto (COP) *</label>
+              <input type="number" id="item-amount" min="100000" step="50000" placeholder="Ej: 2000000" required />
+            </div>
+            <div class="form-group">
+              <label for="item-interest">Tasa de Interés Mensual (%) *</label>
+              <input type="number" id="item-interest" min="0.1" max="10" step="0.1" placeholder="Ej: 2.5" required />
+            </div>
+            <!-- Los campos dinámicos NO usan required nativo para evitar problemas de validación HTML -->
+            <div id="dynamic-fields"></div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancel-btn">Cancelar</button>
+              <button type="submit" class="btn btn-primary">💾 Guardar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal: Agregar Usuario -->
+      <div id="user-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>👤 Agregar Usuario</h3>
+            <button class="close-btn" id="close-user-modal">&times;</button>
+          </div>
+          <form id="user-form" class="modal-form">
+            <div class="form-group">
+              <label for="user-role">Rol *</label>
+              <select id="user-role" required>
+                <option value="">Selecciona un rol</option>
+                <option value="Client">👤 Cliente</option>
+                <option value="Advisor">🎯 Asesor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="user-name">Nombre Completo *</label>
+              <input type="text" id="user-name" placeholder="Ej: María García López" required />
+            </div>
+            <div class="form-group">
+              <label for="user-email">Correo Electrónico *</label>
+              <input type="email" id="user-email" placeholder="Ej: maria@email.com" required />
+            </div>
+            <div id="user-dynamic-fields"></div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancel-user-btn">Cancelar</button>
+              <button type="submit" class="btn btn-primary">💾 Guardar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <script src="starter/script.js"></script>
+  </body>
+</html>
